@@ -1,0 +1,247 @@
+/* projects.css */
+
+/* Base Variables */
+:root {
+    --bg-page: #101010;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --gold: #dcb478;
+    --gold-dark: #b89158;
+    --border-gold: rgba(220, 180, 120, 0.3);
+    --glass-bg: rgba(255, 255, 255, 0.03);
+}
+
+/* Reset and Typography */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+/* Back Link Navbar */
+.navbar {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto 40px auto;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--border-gold);
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.back-link {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+}
+
+.back-link i {
+    font-size: 1.2rem;
+}
+
+.back-link:hover {
+    color: var(--gold);
+}
+
+/* Page Wrapper */
+.projects-page-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.page-header {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.page-title {
+    font-size: clamp(3rem, 5vw, 4rem);
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: -1px;
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    margin-bottom: 10px;
+}
+
+.page-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+/* Grid matching index.html */
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* Project Cards ripped directly from index.html styling */
+.project-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(220, 180, 120, 0.2);
+}
+
+.project-glow {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 10px;
+    background: rgba(220, 180, 120, 0.15); /* Dim tone */
+    filter: blur(20px);
+    z-index: 0;
+}
+
+.project-content {
+    position: relative;
+    z-index: 2;
+    max-width: 100%;
+}
+
+.project-name {
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.4;
+}
+
+.project-name .highlight {
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.project-desc {
+    list-style: none; 
+    padding-left: 15px;
+    margin-bottom: 2rem;
+}
+
+.project-desc li {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.project-desc li::before {
+    content: "•";
+    position: absolute;
+    left: -15px;
+    color: var(--text-secondary);
+    opacity: 0.6;
+}
+
+.tech-label {
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.project-links {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+
+.project-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: transparent;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.project-btn i {
+    font-size: 1.1rem;
+}
+
+.project-btn.active,
+.project-btn:hover {
+    border-color: var(--border-gold);
+    color: var(--gold);
+}
+
+/* Animations */
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.animate-slide-down { animation: slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-slide-up { animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+.animate-fade-in { animation: fadeIn 1s ease-in forwards; opacity: 0; }
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 600px) {
+    body {
+        padding: 20px 10px;
+    }
+    .project-card {
+        padding: 25px;
+    }
+    .navbar {
+        padding: 0.8rem 1.2rem;
+    }
+}
