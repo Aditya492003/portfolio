@@ -79,8 +79,13 @@ body {
     transition: color 0.3s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
     color: var(--gold);
+}
+
+.nav-links a.active {
+    text-shadow: 0 0 10px rgba(220, 180, 120, 0.4);
 }
 
 .nav-links .dot {
@@ -1180,4 +1185,118 @@ body {
 .submit-btn:hover {
     background: var(--gold);
     color: var(--bg-page);
+}
+
+/* 10/10 UI Polish & Interactive Elements */
+
+/* Background Canvas */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.55;
+}
+
+/* Top Scroll Progress Indicator */
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), #fff7db);
+    z-index: 9999;
+    box-shadow: 0 0 12px rgba(220, 180, 120, 0.8);
+    transition: width 0.1s ease-out;
+}
+
+/* Floating Toast Notification */
+.toast-notification {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: rgba(18, 18, 18, 0.95);
+    border: 1px solid var(--border-gold);
+    color: var(--gold);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 15px rgba(220, 180, 120, 0.2);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.toast-notification i {
+    font-size: 1.2rem;
+}
+
+.toast-notification.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Project Status Badges */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.status-badge.enterprise {
+    background: rgba(220, 180, 120, 0.12);
+    border-color: rgba(220, 180, 120, 0.35);
+    color: var(--gold);
+}
+
+.status-badge.ai {
+    background: rgba(168, 85, 247, 0.12);
+    border-color: rgba(168, 85, 247, 0.35);
+    color: #c084fc;
+}
+
+.pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+
+.pulse-dot.ai {
+    background: #c084fc;
+    box-shadow: 0 0 8px #c084fc;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.5; }
+}
+
+/* Enhanced Bento Hover Focus */
+.bento-box {
+    will-change: transform;
 }

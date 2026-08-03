@@ -4,7 +4,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aditya Krishna Chavan - Portfolio</title>
+    <title>Aditya Krishna Chavan - Full Stack Developer Portfolio</title>
+    <meta name="description" content="Portfolio of Aditya Krishna Chavan - Full Stack & Web Developer at ASC Group EXIM Advisory Company. Specialized in React, Node.js, enterprise CRMs, and AI trade solutions.">
+    <meta name="keywords" content="Aditya Chavan, Full Stack Developer, ASC Group, EXIM CRM, EXIM-AI, React, Node.js, Web Developer Portfolio">
+    <meta property="og:title" content="Aditya Krishna Chavan - Portfolio">
+    <meta property="og:description" content="Software & Web Developer specializing in enterprise CRMs, AI-powered tools, and full-stack web applications.">
+    <meta property="og:type" content="website">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +20,14 @@
 
 <body>
 
-    <div class="hero-wrapper">
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
+    <canvas id="bg-canvas"></canvas>
+    <div id="toastNotification" class="toast-notification">
+        <i class="ph ph-check-circle"></i>
+        <span id="toastMessage">Copied to clipboard!</span>
+    </div>
+
+    <div class="hero-wrapper" id="about">
         <div class="hero-card">
 
             <nav class="navbar animate-slide-down">
@@ -49,10 +61,10 @@
 
             <div class="bottom-left-content animate-slide-up" style="animation-delay: 0.5s;">
                 <div class="socials">
-                    <a href="https://github.com/Aditya492003" class="social-btn github">
+                    <a href="https://github.com/Aditya492003" target="_blank" rel="noopener noreferrer" class="social-btn github">
                         <i class="ph-fill ph-github-logo"></i> GitHub
                     </a>
-                    <a href="https://www.linkedin.com/in/aditya-chavan-a17964274" class="social-btn linkedin">
+                    <a href="https://www.linkedin.com/in/aditya-chavan-a17964274" target="_blank" rel="noopener noreferrer" class="social-btn linkedin">
                         <i class="ph-fill ph-linkedin-logo"></i> LinkedIn
                     </a>
                     <a href="index.html" class="social-btn portfolio">
@@ -169,6 +181,7 @@
                 <!-- Project 1: EXIM CRM -->
                 <div class="project-card animate-slide-up" style="animation-delay: 0.1s;">
                     <div class="project-content">
+                        <span class="status-badge enterprise"><span class="pulse-dot"></span> Enterprise CRM</span>
                         <h3 class="project-name"><span class="highlight">EXIM CRM</span> (Export-Import Advisory Platform)
                         </h3>
                         <ul class="project-desc">
@@ -186,6 +199,7 @@
                 <!-- Project 2: EXIM-AI -->
                 <div class="project-card animate-slide-up" style="animation-delay: 0.2s;">
                     <div class="project-content">
+                        <span class="status-badge ai"><span class="pulse-dot ai"></span> AI Engine</span>
                         <h3 class="project-name"><span class="highlight">EXIM-AI</span> (HSN Code AI & Trade Intelligence)
                         </h3>
                         <ul class="project-desc">
@@ -203,6 +217,7 @@
                 <!-- Project 3 -->
                 <div class="project-card animate-slide-up" style="animation-delay: 0.3s;">
                     <div class="project-content">
+                        <span class="status-badge enterprise"><span class="pulse-dot"></span> Full Stack</span>
                         <h3 class="project-name"><span class="highlight">PitchPerfect</span> - Turf Booking & Team
                             Management App</h3>
                         <ul class="project-desc">
@@ -211,8 +226,8 @@
                             <li><span class="tech-label">Tech:</span> React, Node.js, PostgreSQL (Neon)</li>
                         </ul>
                         <div class="project-links">
-                            <a href="https://github.com/Aditya492003/pitch-perfect" class="project-btn active">Live Demo</a>
-                            <a href="https://github.com/Aditya492003/pitch-perfect" class="project-btn"><i class="ph ph-github-logo"></i> GitHub</a>
+                            <a href="https://github.com/Aditya492003/pitch-perfect" target="_blank" rel="noopener noreferrer" class="project-btn active">Live Demo</a>
+                            <a href="https://github.com/Aditya492003/pitch-perfect" target="_blank" rel="noopener noreferrer" class="project-btn"><i class="ph ph-github-logo"></i> GitHub</a>
                         </div>
                     </div>
                     <div class="project-glow"></div>
@@ -221,6 +236,7 @@
                 <!-- Project 4 -->
                 <div class="project-card animate-slide-up" style="animation-delay: 0.4s;">
                     <div class="project-content">
+                        <span class="status-badge ai"><span class="pulse-dot ai"></span> ML & Vision</span>
                         <h3 class="project-name"><span class="highlight">Farm Buddy</span> - Crop Disease Detection</h3>
                         <ul class="project-desc">
                             <li>Created an AI-powered farming assistant using CNN & Random Forest to detect crop
@@ -228,8 +244,8 @@
                             <li><span class="tech-label">Tech:</span> Python, Flask, TensorFlow, Firebase</li>
                         </ul>
                         <div class="project-links">
-                            <a href="#" class="project-btn"><i class="ph ph-github-logo"></i> GitHub</a>
-                            <a href="#" class="project-btn"><i class="ph ph-globe"></i> Website</a>
+                            <a href="javascript:void(0)" class="project-btn"><i class="ph ph-github-logo"></i> GitHub</a>
+                            <a href="javascript:void(0)" class="project-btn"><i class="ph ph-globe"></i> Website</a>
                         </div>
                     </div>
                     <div class="project-glow"></div>
@@ -327,7 +343,7 @@
                     </a>
 
                     <!-- Phone -->
-                    <a href="tel:+919326939567" class="bento-box contact-box animate-slide-up"
+                    <a href="tel:+919326939567" data-copy="+91 9326939567" class="bento-box contact-box animate-slide-up copy-btn"
                         style="animation-delay: 0.3s;">
                         <i class="ph ph-phone"></i>
                         <h3>Call Me</h3>
